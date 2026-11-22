@@ -1,6 +1,7 @@
 #ifndef POKEMONCARD_HPP
 #define POKEMONCARD_HPP
 
+#include <cstddef>
 #include <string>
 #include <vector>
 #include <tuple>
@@ -19,7 +20,23 @@ class PokemonCard: public Card {
             const int& _hp,
             const vector<tuple<int,int,string,int>>& _attacks
             );
+        PokemonCard(
+            const string& _cardName,
+            const string& _pokemonType,
+            const string& _attackName,
+            int _attackDamage
+            );
+        void setMaxHP(int);
+        void setHp(int);
+        int getMaxHP() const;
+        int getHp() const;
+        string getPokemonType() const;
+        void addEnergy();
+        size_t getAttackCount() const;
+        const tuple<int, int, string, int>& getAttack(size_t index) const;
+        void takeDamage(int damage);
         void displayInfo() const override ;
+        
     private :
         string pokemonType;
         string familyName;

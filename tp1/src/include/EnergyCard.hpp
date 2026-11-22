@@ -8,9 +8,10 @@ using namespace std ;
 
 class EnergyCard: public Card {
     public :
-        EnergyCard() = default ;
+        EnergyCard() ;
         EnergyCard(const string&) ; 
         void displayInfo() const override ;
+        string getEnergyType() const;
     private :
         string energyType ;
         
